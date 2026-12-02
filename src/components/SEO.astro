@@ -42,24 +42,33 @@ const fullTitle = `${title} | 郵輪旅人 Cruise Traveler`;
 const shortTitle = `${title} | 郵輪旅人`;
 const documentTitle = [...fullTitle].length <= 60 ? fullTitle : [...shortTitle].length <= 60 ? shortTitle : title;
 /* meta／og／twitter description 長度保險：上限 120 字（含「…」，以 [...str].length 計，與 title 同法）。
-   ≤120 原樣；>120 先斷在前 120 字內最後一個句末標點（位置 ≥50，含標點、不加「…」），
-   否則斷在前 119 字內最後一個 ，；、（位置 ≥50，不含標點、加「…」），再不行硬切 119 字加「…」。 */
+   ≤120 原樣；>120 先斷在前 120 字內由後往前第一個「位置 ≥50 且括號配對平衡」的句末標點（。！？，含標點、不加「…」），
+   否則斷在前 119 字內由後往前第一個「位置 ≥50 且括號配對平衡」的 ，；、（不含標點、加「…」），再不行硬切 119 字加「…」。
+   配對平衡：斷點之前（含斷點標點）的文字，（）()「」『』【】《》 各對的開、閉符號個數相等。 */
 const DESC_MAX = 120;
 const DESC_MIN_BREAK = 50;
+const BRACKET_PAIRS: ReadonlyArray<readonly [string, string]> = [
+  ['（', '）'], ['(', ')'], ['「', '」'], ['『', '』'], ['【', '】'], ['《', '》'],
+];
 function clampDescription(text: string): string {
   const chars = [...text];
   if (chars.length <= DESC_MAX) return text;
-  const lastIndexIn = (arr: string[], marks: string): number => {
-    for (let i = arr.length - 1; i >= 0; i--) if (marks.includes(arr[i])) return i;
+  const isBalanced = (upto: number): boolean => {
+    const part = chars.slice(0, upto + 1);
+    return BRACKET_PAIRS.every(([open, close]) => part.filter((c) => c === open).length === part.filter((c) => c === close).length);
+  };
+  const findBreak = (limit: number, marks: string): number => {
+    for (let i = limit - 1; i >= 0; i--) {
+      if (i + 1 < DESC_MIN_BREAK) break;
+      if (marks.includes(chars[i]) && isBalanced(i)) return i;
+    }
     return -1;
   };
-  const head = chars.slice(0, DESC_MAX);
-  const sentenceEnd = lastIndexIn(head, '。！？');
-  if (sentenceEnd + 1 >= DESC_MIN_BREAK) return head.slice(0, sentenceEnd + 1).join('').trim();
-  const head119 = chars.slice(0, DESC_MAX - 1);
-  const comma = lastIndexIn(head119, '，；、');
-  if (comma + 1 >= DESC_MIN_BREAK) return head119.slice(0, comma).join('').trim() + '…';
-  return head119.join('').trim() + '…';
+  const sentenceEnd = findBreak(DESC_MAX, '。！？');
+  if (sentenceEnd >= 0) return chars.slice(0, sentenceEnd + 1).join('').trim();
+  const comma = findBreak(DESC_MAX - 1, '，；、');
+  if (comma >= 0) return chars.slice(0, comma).join('').trim() + '…';
+  return chars.slice(0, DESC_MAX - 1).join('').trim() + '…';
 }
 const metaDescription = clampDescription(description);
 ---
