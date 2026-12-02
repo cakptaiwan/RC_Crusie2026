@@ -58,7 +58,7 @@ const relatedPosts = allPosts
   <span class="crumb-title">{post.title}</span>
 </div>
 
-{isDraftPreview && <p class="stamp" data-draft-preview={post.brand}>草稿預覽</p>}<div class="ah rise d1">
+<article>{isDraftPreview && <p class="stamp" data-draft-preview={post.brand}>草稿預覽</p>}<div class="ah rise d1">
   <span class="stamp">{stampLabel}</span>
   <h1 class="ah1">{post.title}</h1>
   <div class="ameta">
@@ -161,7 +161,7 @@ const relatedPosts = allPosts
       </>
     )
   }
-</div>
+</div></article>
 
 {showTOC && (
   <script>
