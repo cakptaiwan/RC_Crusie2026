@@ -4,10 +4,10 @@
 
 ## 主要內容
 
-- [郵輪學堂](https://royal-cruiser.com/guide/)：通用郵輪知識，包含新手入門、行前準備、訂票選艙、港口攻略、聰明花費
-- [皇家旅人](https://royal-cruiser.com/royal/)：皇家加勒比，包含品牌船隊、船上活動、餐廳美食、費用方案、航線部署
-- [公主旅人](https://royal-cruiser.com/princess/)：公主郵輪，包含品牌船隊、船上活動、餐廳美食、費用方案、航線部署
-- [最新資訊](https://royal-cruiser.com/news/)：郵輪新聞，包含一般資訊、皇家快訊、公主快訊
+- [郵輪學堂](https://royal-cruiser.com/guide/)：通用郵輪知識與實用指南，適合第一次搭乘或準備訂票的旅客
+- [皇家旅人](https://royal-cruiser.com/royal/)：皇家加勒比相關內容
+- [公主旅人](https://royal-cruiser.com/princess/)：公主郵輪相關內容
+- [最新資訊](https://royal-cruiser.com/news/)：郵輪產業與各品牌的最新動態
 
 ## 閱讀提醒
 
@@ -16,3 +16,4 @@
 ## 關於本站
 
 - [關於我們](https://royal-cruiser.com/about/)
+- [網站地圖](https://royal-cruiser.com/sitemap-index.xml)
