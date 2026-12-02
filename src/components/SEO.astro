@@ -41,13 +41,34 @@ const ogImage = image.startsWith('http') ? image : absoluteSiteUrl(image.startsW
 const fullTitle = `${title} | 郵輪旅人 Cruise Traveler`;
 const shortTitle = `${title} | 郵輪旅人`;
 const documentTitle = [...fullTitle].length <= 60 ? fullTitle : [...shortTitle].length <= 60 ? shortTitle : title;
+/* meta／og／twitter description 長度保險：上限 120 字（含「…」，以 [...str].length 計，與 title 同法）。
+   ≤120 原樣；>120 先斷在前 120 字內最後一個句末標點（位置 ≥50，含標點、不加「…」），
+   否則斷在前 119 字內最後一個 ，；、（位置 ≥50，不含標點、加「…」），再不行硬切 119 字加「…」。 */
+const DESC_MAX = 120;
+const DESC_MIN_BREAK = 50;
+function clampDescription(text: string): string {
+  const chars = [...text];
+  if (chars.length <= DESC_MAX) return text;
+  const lastIndexIn = (arr: string[], marks: string): number => {
+    for (let i = arr.length - 1; i >= 0; i--) if (marks.includes(arr[i])) return i;
+    return -1;
+  };
+  const head = chars.slice(0, DESC_MAX);
+  const sentenceEnd = lastIndexIn(head, '。！？');
+  if (sentenceEnd + 1 >= DESC_MIN_BREAK) return head.slice(0, sentenceEnd + 1).join('').trim();
+  const head119 = chars.slice(0, DESC_MAX - 1);
+  const comma = lastIndexIn(head119, '，；、');
+  if (comma + 1 >= DESC_MIN_BREAK) return head119.slice(0, comma).join('').trim() + '…';
+  return head119.join('').trim() + '…';
+}
+const metaDescription = clampDescription(description);
 ---
 <title>{documentTitle}</title>
 {noindex && <meta name="robots" content="noindex, follow" />}
-<meta name="description" content={description} />
+<meta name="description" content={metaDescription} />
 <link rel="canonical" href={canonicalUrl} />
 <meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
+<meta property="og:description" content={metaDescription} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:image" content={ogImage} />
 <meta property="og:type" content={type} />
@@ -55,7 +76,7 @@ const documentTitle = [...fullTitle].length <= 60 ? fullTitle : [...shortTitle].
 <meta property="og:locale" content="zh_TW" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
-<meta name="twitter:description" content={description} />
+<meta name="twitter:description" content={metaDescription} />
 <meta name="twitter:image" content={ogImage} />
 <script type="application/ld+json" set:html={jsonLdScriptContent(organizationJsonLd)} />
 <script type="application/ld+json" set:html={jsonLdScriptContent(websiteJsonLd)} />
