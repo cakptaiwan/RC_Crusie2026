@@ -37,9 +37,10 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
 const organizationJsonLd = buildOrganizationJsonLd();
 const websiteJsonLd = buildWebSiteJsonLd();
 const ogImage = image.startsWith('http') ? image : absoluteSiteUrl(image.startsWith('/') ? image : `/${image}`);
-/* <title> 加後綴超過 60 字就只留頁面標題（只影響 <title>，不改 og:title） */
-const titleWithSuffix = `${title} | 郵輪旅人 Cruise Traveler`;
-const documentTitle = [...titleWithSuffix].length > 60 ? title : titleWithSuffix;
+/* <title> 後綴備援（只影響 <title>，不改 og:title）：先試完整後綴，超過 60 字改試短後綴，仍超過才不加 */
+const fullTitle = `${title} | 郵輪旅人 Cruise Traveler`;
+const shortTitle = `${title} | 郵輪旅人`;
+const documentTitle = [...fullTitle].length <= 60 ? fullTitle : [...shortTitle].length <= 60 ? shortTitle : title;
 ---
 <title>{documentTitle}</title>
 {noindex && <meta name="robots" content="noindex, follow" />}

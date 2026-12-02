@@ -13,10 +13,10 @@ export type BrandCategory = {
 
 /** 文章署名顯示名（Notion Brand 值 → 署名）；Notion 的 Author 欄位不改，只在顯示層取代 */
 export const brandAuthorLabels: Readonly<Record<string, string>> = {
-  '郵輪學堂': '郵輪學堂',
+  '郵輪學堂': '郵輪旅人',
   '皇家': '皇家旅人',
   '公主': '公主旅人',
-  '迪士尼': '迪士尼旅人',
+  '迪士尼': '郵輪旅人',
   '新聞': '郵輪旅人',
   /** 社群聲音為跨品牌分區，署名比照新聞 */
   '社群': '郵輪旅人',
