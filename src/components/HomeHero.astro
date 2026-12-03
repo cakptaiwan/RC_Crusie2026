@@ -6,7 +6,9 @@
  */
 // ── 文字（集中在這裡，方便修改）──────────────────────────────
 const EYEBROW = '郵輪旅人 · CRUISE TRAVELER';
-const TITLE = '繁體中文郵輪資訊情報站';
+// 大標「全方位繁體中文郵輪資訊情報站」：所有寬度都在「中文」後換行
+const TITLE_L1 = '全方位繁體中文';
+const TITLE_L2 = '郵輪資訊情報站';
 const SUBTITLE = '陪你準備每一趟旅程';
 // 副標題打字效果（參照 React Bits TextType 預設值）
 const TYPING_SPEED = 90;
@@ -20,7 +22,7 @@ const PAUSE_DURATION = 2000;
   <div class="hh-in">
     <div class="hh-txt">
       <div class="ovl">{EYEBROW}</div>
-      <h1 class="hh-h1 srf">{TITLE}</h1>
+      <h1 class="hh-h1 srf">{TITLE_L1}<br />{TITLE_L2}</h1>
       <p class="hh-sub">
         <span class="hh-sr">{SUBTITLE}</span>
         <span
