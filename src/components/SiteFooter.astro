@@ -53,9 +53,9 @@ const legalLinks = [
       <div class:list={['sf-side', index === 0 ? 'sf-left' : 'sf-right']}>
         {side.map((group) => (
           <div class="sf-grp">
-            <h3 class="sf-h">
+            <div class="sf-h">
               {group.href ? <a href={group.href}>{group.label}</a> : group.label}
-            </h3>
+            </div>
             {group.links.map((link) => (
               <a class="sf-l" href={link.href}>{link.label}</a>
             ))}

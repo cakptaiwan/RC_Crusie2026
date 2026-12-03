@@ -488,12 +488,12 @@ a.pcard{padding:14px}
   navMenus.map((menu) => (
     menu.categories.length > 0 ? (
       <div class="nav-m-sec" data-nav-acc data-active={isActiveSection(menu.section.key) ? '' : undefined}>
-        <h3 class="nav-m-h">
+        <div class="nav-m-h">
           <button type="button" class="nav-m-btn" id={`nav-m-b-${menu.section.key}`} aria-expanded="true" aria-controls={`nav-m-p-${menu.section.key}`}>
             <span>{menu.section.label}</span>
             <svg class="nav-m-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" /></svg>
           </button>
-        </h3>
+        </div>
         <div class="nav-m-panel" id={`nav-m-p-${menu.section.key}`} role="region" aria-labelledby={`nav-m-b-${menu.section.key}`}>
           <a class="nav-m-link nav-m-all" href={menu.href}>全部{menu.section.label}</a>
           {menu.categories.map((category) => (
@@ -509,12 +509,12 @@ a.pcard{padding:14px}
   ))
 }
 <div class="nav-m-sec" data-nav-acc data-active={journalActive ? '' : undefined}>
-  <h3 class="nav-m-h">
+  <div class="nav-m-h">
     <button type="button" class="nav-m-btn" id={`nav-m-b-${journalSection.key}`} aria-expanded="true" aria-controls={`nav-m-p-${journalSection.key}`}>
       <span>{journalSection.label}</span>
       <svg class="nav-m-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" /></svg>
     </button>
-  </h3>
+  </div>
   <div class="nav-m-panel" id={`nav-m-p-${journalSection.key}`} role="region" aria-labelledby={`nav-m-b-${journalSection.key}`}>
     {journalSection.items.map((item) => (
       <a class="nav-m-link" href={item.href}>{item.label}</a>
