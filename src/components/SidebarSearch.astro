@@ -150,4 +150,14 @@ import SidebarPillForm from './SidebarPillForm.astro';
   #search .pagefind-ui__search-input:focus, #search-main .pagefind-ui__search-input:focus {
     border-color: #0073bb;
   }
+  /* /search/ 主內容區：左內距讓出放大鏡圖示（圖示右邊界距輸入框左邊界 30.4px，再留 8px） */
+  #search-main .pagefind-ui__search-input {
+    padding-left: 38.4px;
+  }
+  /* 手機：輸入框字級 ≥16px，避免 iPhone Safari 聚焦時自動放大頁面 */
+  @media (max-width: 768px) {
+    #search-main .pagefind-ui__search-input {
+      font-size: 16px;
+    }
+  }
 </style>
