@@ -154,6 +154,23 @@ import SidebarPillForm from './SidebarPillForm.astro';
   #search-main .pagefind-ui__search-input {
     padding-left: 38.4px;
   }
+  /* /search/ 主內容區「清除」按鈕：透明、無框，垂直置中並內縮到 pill 外框內側，不蓋住右側圓角邊框。
+     按鈕佔用寬度＝right 10px＋按鈕約 30.4px，故輸入框右內距加大為 44px，文字不被擋住。
+     Pagefind 會把 padding-right 以 inline style 寫成「按鈕寬＋2px」（未計入 right 內縮），需 !important 才能覆蓋。
+     top 以輸入框高度（64px × scale）的一半定位；表單容器含結果清單，不能用 top:50%。 */
+  #search-main .pagefind-ui__search-input {
+    padding-right: 44px !important;
+  }
+  #search-main .pagefind-ui__search-clear {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    top: calc(32px * var(--pagefind-ui-scale));
+    right: 10px;
+    height: 32px;
+    padding: 0 4px;
+    transform: translateY(-50%);
+  }
   /* 手機：輸入框字級 ≥16px，避免 iPhone Safari 聚焦時自動放大頁面 */
   @media (max-width: 768px) {
     #search-main .pagefind-ui__search-input {
