@@ -231,12 +231,12 @@ const legalLinks = [
     .sf {
       padding-bottom: 88px;
     }
-    /* 五組兩欄三列：品牌區（含社群圖示）獨佔第一列，第五組獨占最後一列並置中；DOM 順序不變 */
+    /* 六組三欄均分兩列：品牌區（含社群圖示）獨佔第一列，其後每列三組；DOM 順序不變 */
     .sf-top {
       display: grid;
-      grid-template-columns: repeat(2, max-content);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       justify-content: center;
-      column-gap: 40px;
+      column-gap: 16px;
       row-gap: 32px;
       align-items: start;
       justify-items: center;
@@ -248,9 +248,6 @@ const legalLinks = [
     }
     .sf-grp {
       width: 100%;
-    }
-    .sf-right .sf-grp:last-child {
-      grid-column: 1 / -1;
     }
     .sf-h {
       margin-bottom: 8px;
