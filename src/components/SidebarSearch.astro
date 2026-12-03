@@ -40,20 +40,35 @@ import SidebarPillForm from './SidebarPillForm.astro';
       return window.rcPagefindUIPromise;
     };
 
+  // /search/ 頁有主內容掛載點 #search-main：Pagefind UI 掛在主內容區（側欄 #search 保留備用表單）；
+  // 其他頁面沒有 #search-main，行為與原本相同（掛在側欄 #search）。
+  function getSearchRoot() {
+    return document.getElementById('search-main') || document.getElementById('search');
+  }
+
+  // 網址 ?q=（從頁首／抽屜表單送出而來）
+  function getUrlQuery() {
+    try {
+      return (new URLSearchParams(window.location.search).get('q') || '').trim();
+    } catch (e) {
+      return '';
+    }
+  }
+
   function initPagefindSearch() {
     if (!window.PagefindUI) return false;
-    const root = document.getElementById('search');
+    const root = getSearchRoot();
     if (!root || root.dataset.pagefindInit === '1') return true;
 
-    // 保留載入前在備用表單輸入的字與焦點
+    // 保留載入前在備用表單輸入的字與焦點；沒有打字時改用網址 ?q=
     const fallbackInput = root.querySelector('input');
-    const typed = fallbackInput ? fallbackInput.value.trim() : '';
+    const typed = (fallbackInput ? fallbackInput.value.trim() : '') || getUrlQuery();
     const hadFocus = !!fallbackInput && document.activeElement === fallbackInput;
 
     // 清空容器內原本的備用表單（SidebarPillForm），避免兩者同時顯示
     root.innerHTML = '';
     const ui = new window.PagefindUI({
-      element: '#search',
+      element: '#' + root.id,
       showImages: false,
       translations: {
         placeholder: '輸入關鍵字…',
@@ -66,13 +81,17 @@ import SidebarPillForm from './SidebarPillForm.astro';
     root.dataset.pagefindInit = '1';
     const input = root.querySelector('.pagefind-ui__search-input');
     if (input && hadFocus) input.focus();
-    if (typed) ui.triggerSearch(typed);
+    if (typed) {
+      ui.triggerSearch(typed);
+      const prompt = document.getElementById('search-prompt');
+      if (prompt) prompt.hidden = true;
+    }
     return true;
   }
 
   function bootPagefindSearch() {
     if (initPagefindSearch()) return;
-    const root = document.getElementById('search');
+    const root = getSearchRoot();
     if (!root || root.dataset.pagefindBound === '1') return;
     root.dataset.pagefindBound = '1';
 
@@ -84,6 +103,11 @@ import SidebarPillForm from './SidebarPillForm.astro';
         /* Pagefind 未部署或 dev 環境：保留 GET /search 表單 */
       });
     };
+    // /search/ 頁帶 ?q=：立刻載入，不等互動或閒置
+    if (root.id === 'search-main' && getUrlQuery()) {
+      start();
+      return;
+    }
     ['focusin', 'pointerenter', 'touchstart'].forEach((type) =>
       root.addEventListener(type, start, { once: true, passive: true })
     );
@@ -102,13 +126,13 @@ import SidebarPillForm from './SidebarPillForm.astro';
 
 <style is:global>
   /* Pagefind 側欄搜尋框 — 對齊皇家旅人 pill 樣式 */
-  #search .pagefind-ui {
+  #search .pagefind-ui, #search-main .pagefind-ui {
     width: 100%;
   }
-  #search .pagefind-ui__form {
+  #search .pagefind-ui__form, #search-main .pagefind-ui__form {
     width: 100%;
   }
-  #search .pagefind-ui__search-input {
+  #search .pagefind-ui__search-input, #search-main .pagefind-ui__search-input {
     display: block;
     width: 100%;
     border-radius: 9999px;
@@ -120,10 +144,37 @@ import SidebarPillForm from './SidebarPillForm.astro';
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
     outline: none;
   }
-  #search .pagefind-ui__search-input::placeholder {
+  #search .pagefind-ui__search-input::placeholder, #search-main .pagefind-ui__search-input::placeholder {
     color: rgb(100 116 139 / 0.7);
   }
-  #search .pagefind-ui__search-input:focus {
+  #search .pagefind-ui__search-input:focus, #search-main .pagefind-ui__search-input:focus {
     border-color: #0073bb;
+  }
+  /* /search/ 主內容區：左內距讓出放大鏡圖示（圖示右邊界距輸入框左邊界 30.4px，再留 8px） */
+  #search-main .pagefind-ui__search-input {
+    padding-left: 38.4px;
+  }
+  /* /search/ 主內容區「清除」按鈕：透明、無框，垂直置中並內縮到 pill 外框內側，不蓋住右側圓角邊框。
+     按鈕佔用寬度＝right 10px＋按鈕約 30.4px，故輸入框右內距加大為 44px，文字不被擋住。
+     Pagefind 會把 padding-right 以 inline style 寫成「按鈕寬＋2px」（未計入 right 內縮），需 !important 才能覆蓋。
+     top 以輸入框高度（64px × scale）的一半定位；表單容器含結果清單，不能用 top:50%。 */
+  #search-main .pagefind-ui__search-input {
+    padding-right: 44px !important;
+  }
+  #search-main .pagefind-ui__search-clear {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    top: calc(32px * var(--pagefind-ui-scale));
+    right: 10px;
+    height: 32px;
+    padding: 0 4px;
+    transform: translateY(-50%);
+  }
+  /* 手機：輸入框字級 ≥16px，避免 iPhone Safari 聚焦時自動放大頁面 */
+  @media (max-width: 768px) {
+    #search-main .pagefind-ui__search-input {
+      font-size: 16px;
+    }
   }
 </style>
