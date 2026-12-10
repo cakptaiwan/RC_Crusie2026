@@ -49,16 +49,20 @@ const journalActive = isActiveSection(journalSection.key) || journalSection.item
 <script is:inline type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/search/*","/pagefind/*","/*.pdf","/api/*","/fb","/fb/","/ig","/ig/","/th","/th/"]}},{"not":{"selector_matches":["[rel~=nofollow]","[target=_blank]","[download]"]}}]},"eagerness":"moderate"}]}</script>
 <SEO title={title} description={description ?? ''} image={image} type={type} jsonLd={jsonLd} noindex={noindex} breadcrumb={breadcrumb} />
 <!-- Google Analytics -->
+<!-- 只在正式網域載入（本機、*.pages.dev 預覽站不送追蹤，避免污染 GA4 數據） -->
 {import.meta.env.PUBLIC_GA_ID && (
-  <>
-    <script async src={`https://www.googletagmanager.com/gtag/js?id=${import.meta.env.PUBLIC_GA_ID}`}></script>
-    <script define:vars={{ gaId: import.meta.env.PUBLIC_GA_ID }}>
+  <script define:vars={{ gaId: import.meta.env.PUBLIC_GA_ID }}>
+    if (location.hostname === 'royal-cruiser.com' || location.hostname === 'www.royal-cruiser.com') {
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', gaId);
-    </script>
-  </>
+      var gaScript = document.createElement('script');
+      gaScript.async = true;
+      gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+      document.head.appendChild(gaScript);
+    }
+  </script>
 )}
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
