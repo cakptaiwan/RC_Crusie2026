@@ -10,6 +10,8 @@ export interface Props {
   jsonLd?: Record<string, unknown>;
   noindex?: boolean;
   breadcrumb?: Array<{ name: string; url: string }>;
+  /** false 時 <title> 不加「| 郵輪旅人…」後綴（標題本身已含品牌名時用，例：首頁） */
+  titleSuffix?: boolean;
 }
 const {
   title,
@@ -19,6 +21,7 @@ const {
   jsonLd,
   noindex = false,
   breadcrumb,
+  titleSuffix = true,
 } = Astro.props;
 const breadcrumbJsonLd = breadcrumb
   ? {
@@ -40,7 +43,9 @@ const ogImage = image.startsWith('http') ? image : absoluteSiteUrl(image.startsW
 /* <title> 後綴備援（只影響 <title>，不改 og:title）：先試完整後綴，超過 60 字改試短後綴，仍超過才不加 */
 const fullTitle = `${title} | 郵輪旅人 Cruise Traveler`;
 const shortTitle = `${title} | 郵輪旅人`;
-const documentTitle = [...fullTitle].length <= 60 ? fullTitle : [...shortTitle].length <= 60 ? shortTitle : title;
+const documentTitle = !titleSuffix
+  ? title
+  : [...fullTitle].length <= 60 ? fullTitle : [...shortTitle].length <= 60 ? shortTitle : title;
 /* meta／og／twitter description 長度保險：上限 120 字（含「…」，以 [...str].length 計，與 title 同法）。
    ≤120 原樣；>120 先斷在前 120 字內由後往前第一個「位置 ≥50 且括號配對平衡」的句末標點（。！？，含標點、不加「…」），
    否則斷在前 119 字內由後往前第一個「位置 ≥50 且括號配對平衡」的 ，；、（不含標點、加「…」），再不行硬切 119 字加「…」。

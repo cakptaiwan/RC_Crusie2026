@@ -25,9 +25,11 @@ export interface Props {
   lcpImageSizes?: string;
   /** 頂部列移除下緣邊線，與緊接的 Hero 背景無縫相接（僅首頁使用） */
   headerSeamless?: boolean;
+  /** false 時 <title> 不加品牌後綴（標題本身已含「郵輪旅人」時用，僅首頁） */
+  titleSuffix?: boolean;
 }
 
-const { title, description, navActive = '', image, type = 'website', jsonLd, noindex = false, breadcrumb, lcpImage, lcpImageSrcset, lcpImageSizes, headerSeamless = false } = Astro.props;
+const { title, description, navActive = '', image, type = 'website', jsonLd, noindex = false, breadcrumb, lcpImage, lcpImageSrcset, lcpImageSizes, headerSeamless = false, titleSuffix = true } = Astro.props;
 /** 頂部選單／頁尾：品牌分區與其可見分類（文章數 ≥ 該分區 minArticles） */
 const navMenus = getNavBrandMenus(await getAllPosts());
 /** 頂部列「贊助」按鈕旗標：true 才渲染（連結 /donate） */
@@ -47,7 +49,7 @@ const journalActive = isActiveSection(journalSection.key) || journalSection.item
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Speculation Rules：滑過站內連結時預取下一頁（不支援的瀏覽器會忽略） -->
 <script is:inline type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/search/*","/pagefind/*","/*.pdf","/api/*","/fb","/fb/","/ig","/ig/","/th","/th/"]}},{"not":{"selector_matches":["[rel~=nofollow]","[target=_blank]","[download]"]}}]},"eagerness":"moderate"}]}</script>
-<SEO title={title} description={description ?? ''} image={image} type={type} jsonLd={jsonLd} noindex={noindex} breadcrumb={breadcrumb} />
+<SEO title={title} titleSuffix={titleSuffix} description={description ?? ''} image={image} type={type} jsonLd={jsonLd} noindex={noindex} breadcrumb={breadcrumb} />
 <!-- Google Analytics -->
 <!-- 只在正式網域載入（本機、*.pages.dev 預覽站不送追蹤，避免污染 GA4 數據） -->
 {import.meta.env.PUBLIC_GA_ID && (

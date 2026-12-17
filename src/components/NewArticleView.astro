@@ -7,6 +7,7 @@ import { postImage } from '../lib/cloudinary-image';
 import { newArticleUrl, newHomeUrl } from '../lib/new-article-url';
 import { getAllPosts, getPosts } from '../lib/notion';
 import type { Post } from '../lib/notion';
+import { getRelatedPosts } from '../lib/related-posts';
 import { DRAFT_STATUS } from '../lib/community-drafts';
 import '../styles/article-lists.css';
 
@@ -45,9 +46,8 @@ const formattedDate = post.date
   : '';
 
 const allPosts = await getPosts();
-const relatedPosts = allPosts
-  .filter((p) => p.category === post.category && p.id !== post.id)
-  .slice(0, 3);
+/** 相關文章：主題群組優先，見 src/lib/related-posts.ts */
+const relatedPosts = getRelatedPosts(post, allPosts);
 ---
 
 <div class="crumb">
