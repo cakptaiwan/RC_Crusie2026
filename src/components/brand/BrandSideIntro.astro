@@ -4,7 +4,8 @@ import { brandCategoryHref, type BrandSection, type VisibleBrandCategory } from 
 
 interface Props {
   section: BrandSection;
-  intro: string;
+  /** 不傳＝不顯示簡介卡（分區首頁的頁首已有同一段簡介與統計，不重複） */
+  intro?: string;
   postCount: number;
   categories: VisibleBrandCategory[];
   activeSlug?: string;
@@ -13,15 +14,14 @@ interface Props {
 const { section, intro, postCount, categories, activeSlug } = Astro.props;
 ---
 
-<div class="bs3-card bsi-intro-card">
-  <div class="ovl">Section · {section.slug}</div>
-  <div class="bs3-card-h" style="margin:8px 0 10px;font-size:20px">{section.label}</div>
+{intro && <div class="bs3-card bsi-intro-card">
+  <div class="bs3-card-h" style="margin:0 0 8px;font-size:18px">{section.label}</div>
   <div class="bsi-stats">
     <span><b>{postCount}</b> 篇文章</span>
     <span><b>{categories.length}</b> 個分類</span>
   </div>
   <p class="bsi-intro">{intro}</p>
-</div>
+</div>}
 {
   categories.length > 0 && (
     <nav class="bs3-card" aria-label={`${section.label}分類`}>
@@ -54,7 +54,7 @@ const { section, intro, postCount, categories, activeSlug } = Astro.props;
   /* 分類卡標題：16px／700，下方 1px 細線 */
   .bsi-nav-h {
     margin: 0 0 8px;
-    padding: 0 0 10px;
+    padding: 0 0 12px;
     border-bottom: 1px solid var(--card-border);
     font-size: 16px;
     font-weight: 700;
@@ -63,12 +63,13 @@ const { section, intro, postCount, categories, activeSlug } = Astro.props;
   .bsi-stats {
     display: flex;
     gap: 16px;
-    font-size: 13px;
+    font-size: 14px;
     color: #51677C;
+    font-variant-numeric: tabular-nums;
   }
   .bsi-stats b {
     color: #0B2A4A;
-    font-size: 16px;
+    font-size: 20px;
   }
   .bsi-intro {
     margin: 12px 0 0;
@@ -85,9 +86,10 @@ const { section, intro, postCount, categories, activeSlug } = Astro.props;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 7px 10px;
-    border-radius: 8px;
-    font-size: 14.5px;
+    padding: 8px 12px;
+    margin: 0 -12px;
+    border-radius: var(--r-sm);
+    font-size: 15px;
     color: #33506B;
     text-decoration: none;
   }
@@ -96,13 +98,16 @@ const { section, intro, postCount, categories, activeSlug } = Astro.props;
     opacity: 1;
   }
   .bsi-n {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
   }
   .bsi-on {
     background: #EAF3FA;
     color: #0B2A4A;
     font-weight: 700;
+    /* 目前分類除了底色，左側另有標記線，不只靠顏色區分 */
+    box-shadow: inset 3px 0 0 #0B2A4A;
   }
   .bsi-on .bsi-n {
     color: #3E6C97;

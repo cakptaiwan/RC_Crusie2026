@@ -1,22 +1,21 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ContentLayout from '../components/ContentLayout.astro';
+import NewLayout from '../layouts/NewLayout.astro';
+import SearchMain from '../components/SearchMain.astro';
+import CategoryPageSidebar from '../components/CategoryPageSidebar.astro';
+import { newHomeUrl } from '../lib/new-article-url';
 
-/* 本頁為靜態頁，build 時讀不到 ?q=；搜尋由 SidebarSearch 的腳本在前端讀 ?q=，把 Pagefind UI 掛到 #search-main */
+/* 與其他頁共用 NewLayout；noindex，且不進站內搜尋索引 */
 ---
 
-<BaseLayout
-  title="站內搜尋"
-  description="搜尋郵輪旅人部落格文章。"
-  noindex
->
-  <ContentLayout>
-    <h1 class="mb-2 text-h1 text-blue-brand">
-      站內搜尋
-    </h1>
-
-    <div id="search-main"></div>
-
-    <p id="search-prompt" class="py-16 text-center text-body text-ink-soft">請在側欄輸入關鍵字開始搜尋。</p>
-  </ContentLayout>
-</BaseLayout>
+<NewLayout title="站內搜尋" description="搜尋郵輪旅人部落格文章。" noindex pagefindIgnore>
+  <div class="crumb-wide"><div class="crumb">
+    <a href={newHomeUrl}>首頁</a><span>/</span><span>站內搜尋</span>
+  </div></div>
+  <div class="main2 main2-page">
+    <div>
+      <h1 class="a-h2 srf" style="margin-bottom:24px">站內搜尋</h1>
+      <SearchMain />
+    </div>
+    <CategoryPageSidebar hideSearch />
+  </div>
+</NewLayout>

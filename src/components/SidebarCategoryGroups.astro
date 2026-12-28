@@ -14,13 +14,13 @@ interface Props {
 const { groups, currentSlug } = Astro.props;
 ---
 
-<div class="catgroups mt12">
+<div class="catgroups mt8">
   {
     groups.map((group) => (
       <details class="catgrp" open={currentSlug ? group.categories.some((c) => c.slug === currentSlug) : undefined}>
         <summary class="catgrp-sum">
           <span class="catgrp-name">{group.section.label}</span>
-          <svg class="catgrp-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <svg class="catgrp-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M9 6l6 6-6 6" />
           </svg>
         </summary>
@@ -49,12 +49,12 @@ const { groups, currentSlug } = Astro.props;
     justify-content: space-between;
     gap: 12px;
     min-height: 44px;
-    padding: 0 2px;
-    border-bottom: 1px dashed rgba(11, 42, 74, 0.2);
+    padding: 0;
+    border-bottom: 1px solid var(--line);
     color: #0b2a4a;
     font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     cursor: pointer;
     list-style: none;
     user-select: none;
@@ -74,15 +74,15 @@ const { groups, currentSlug } = Astro.props;
   }
   .catgrp-arrow {
     flex: none;
-    color: #8aa3b9;
+    color: var(--text-muted);
   }
   .catgrp[open] > .catgrp-sum .catgrp-arrow {
     transform: rotate(90deg);
   }
   /* 展開後的分類列：縮排、字重較輕，與分區標題形成層級 */
   .catgrp-list {
-    padding-left: 14px;
+    padding-left: 16px;
     border-left: 2px solid rgba(11, 42, 74, 0.1);
-    margin: 0 0 4px 2px;
+    margin: 8px 0 8px 4px;
   }
 </style>

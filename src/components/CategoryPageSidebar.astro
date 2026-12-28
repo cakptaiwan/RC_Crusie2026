@@ -6,41 +6,45 @@ import SidebarCategoryGroups from './SidebarCategoryGroups.astro';
 
 interface Props {
   currentSlug?: string;
+  /** 搜尋頁主內容已有搜尋框，側欄不重複放 */
+  hideSearch?: boolean;
 }
 
-const { currentSlug } = Astro.props;
+const { currentSlug, hideSearch = false } = Astro.props;
 const categoryGroups = getCategoryGroups(await getAllPosts());
 ---
 
 <aside>
-  <div class="sb rev" style="border-top:2px solid #0B2A4A">
-    <div class="sbh"><span class="sbt srf"><a href="/about/" style="color:inherit;text-decoration:none">關於我</a></span><span class="ovl">About</span></div>
+  <div class="sb rev">
+    <div class="sbh"><span class="sbt srf"><a href="/about/" style="color:inherit;text-decoration:none">關於我</a></span></div>
     <p class="sbp">{siteAuthor.bio}</p>
-    <a class="alink fs13" href={siteAuthor.aboutUrl} style="display:inline-block;margin-top:14px">了解更多 →</a>
+    <a class="alink fs13" href={siteAuthor.aboutUrl} style="display:inline-block;margin-top:12px">了解更多 →</a>
   </div>
   <div class="sb rev">
-    <div class="sbh"><span class="sbt srf">聯絡我們</span><span class="ovl">Contact</span></div>
+    <div class="sbh"><span class="sbt srf">聯絡我們</span></div>
     <p class="sbp">想知道什麼郵輪資訊，對於網站有什麼指教，都請不吝告訴我。</p>
-    <button type="button" class="obtn" data-contact-open style="margin-top:16px;border:none;cursor:pointer;font-family:inherit">聯絡我們</button>
+    <button type="button" class="obtn" data-contact-open style="margin-top:16px">聯絡我們</button>
   </div>
   <div class="sb rev">
-    <div class="sbh"><span class="sbt srf">訂閱電子報</span><span class="ovl">Newsletter</span></div>
+    <div class="sbh"><span class="sbt srf">訂閱電子報</span></div>
     <p class="sbp">分享皇家加勒比郵輪的搶船攻略、航線情報與旅人心得，千萬不可錯過。</p>
     <div class="fx gap8" style="margin-top:16px">
-      <input id="category-newsletter-email" class="inp" type="email" placeholder="在這填入 Email" required />
+      <input id="category-newsletter-email" class="inp" type="email" aria-label="Email" placeholder="在這填入 Email" required />
       <button id="category-newsletter-btn" class="btn" type="button">訂閱</button>
     </div>
-    <p id="category-newsletter-msg" class="fs13 mt8" style="display:none"></p>
+    <p id="category-newsletter-msg" class="fs14 mt8" role="status" style="display:none"></p>
   </div>
+  {!hideSearch && (
+    <div class="sb rev">
+      <div class="sbh"><span class="sbt srf">站內搜尋</span></div>
+      <form class="fx gap8" style="margin-top:16px" action="/search/" method="get">
+        <input class="inp" type="search" name="q" aria-label="搜尋文章" placeholder="輸入關鍵字…" />
+        <button class="btn" type="submit">搜尋</button>
+      </form>
+    </div>
+  )}
   <div class="sb rev">
-    <div class="sbh"><span class="sbt srf">站內搜尋</span><span class="ovl">Search</span></div>
-    <form class="fx gap8" style="margin-top:16px" action="/search/" method="get">
-      <input class="inp" type="text" name="q" placeholder="輸入關鍵字…" />
-      <button class="btn" type="submit">搜尋</button>
-    </form>
-  </div>
-  <div class="sb rev">
-    <div class="sbh"><span class="sbt srf">文章分類</span><span class="ovl">Categories</span></div>
+    <div class="sbh"><span class="sbt srf">文章分類</span></div>
     <SidebarCategoryGroups groups={categoryGroups} currentSlug={currentSlug} />
   </div>
 </aside>
@@ -57,6 +61,7 @@ const categoryGroups = getCategoryGroups(await getAllPosts());
         nlMsg.textContent = '請輸入有效的 Email';
         nlMsg.style.display = 'block';
         nlMsg.style.color = '#c82014';
+        nlMsg.dataset.msg = 'error';
       }
       return;
     }
@@ -80,6 +85,7 @@ const categoryGroups = getCategoryGroups(await getAllPosts());
           nlMsg.textContent = data.error ?? '發生錯誤，請稍後再試';
           nlMsg.style.display = 'block';
           nlMsg.style.color = '#c82014';
+          nlMsg.dataset.msg = 'error';
         }
         if (nlBtn) nlBtn.textContent = '訂閱';
         return;
@@ -89,6 +95,7 @@ const categoryGroups = getCategoryGroups(await getAllPosts());
         nlMsg.textContent = data.message ?? '訂閱成功！感謝你的支持。';
         nlMsg.style.display = 'block';
         nlMsg.style.color = '#2A628F';
+        nlMsg.dataset.msg = 'ok';
       }
       if (nlInput) nlInput.value = '';
       if (nlBtn) nlBtn.textContent = '已訂閱';
@@ -97,6 +104,7 @@ const categoryGroups = getCategoryGroups(await getAllPosts());
         nlMsg.textContent = '網路連線異常，請確認網路後再試。';
         nlMsg.style.display = 'block';
         nlMsg.style.color = '#c82014';
+        nlMsg.dataset.msg = 'error';
       }
       if (nlBtn) nlBtn.textContent = '訂閱';
     } finally {

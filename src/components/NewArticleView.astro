@@ -70,7 +70,7 @@ const relatedPosts = getRelatedPosts(post, allPosts);
 
 {post.image && (
   <div class="aheroimg zi rev">
-    <img class="ph" src={postImageUrl} srcset={postImageSrcset} sizes={postImageSrcset ? '(min-width: 901px) 868px, calc(100vw - 48px)' : undefined} alt={post.title} fetchpriority="high" />
+    <img class="ph" src={postImageUrl} srcset={postImageSrcset} sizes={postImageSrcset ? '(min-width: 901px) 884px, calc(100vw - 48px)' : undefined} alt={post.title} fetchpriority="high" />
   </div>
 )}
 
@@ -81,8 +81,8 @@ const relatedPosts = getRelatedPosts(post, allPosts);
     <details class="tocbox rev">
       <summary class="toch">
         <span class="toch-label">
-          <span class="toch-icon" aria-hidden="true">📑</span>
-          本文目錄 · CONTENTS
+          <svg class="toch-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" /></svg>
+          本文目錄
         </span>
         <span class="toch-chev" aria-hidden="true"></span>
       </summary>
@@ -97,7 +97,7 @@ const relatedPosts = getRelatedPosts(post, allPosts);
   {mappedBody && <div set:html={mappedBody} />}
 
   <div class="tagrow rev">
-    <span class="ovl" style="font-size:11px">Tags</span>
+    <span class="a-date">分類</span>
     <span class="stamp">{stampLabel}</span>
   </div>
 
@@ -132,11 +132,8 @@ const relatedPosts = getRelatedPosts(post, allPosts);
   {
     relatedPosts.length > 0 && (
       <>
-        <div class="sec-head rev" style="margin-top:44px">
-          <div>
-            <div class="ovl">Related · 延伸閱讀</div>
-            <h2 class="a-h2 srf" style="font-size:32px">相關文章</h2>
-          </div>
+        <div class="sec-head rev">
+          <h2 class="a-h2 srf">相關文章</h2>
         </div>
         <div class="l-grid rev">
           {

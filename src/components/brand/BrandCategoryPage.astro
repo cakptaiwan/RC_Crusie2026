@@ -69,16 +69,15 @@ const breadcrumbJsonLdItems = [
   breadcrumb={breadcrumbJsonLdItems}
   jsonLd={collectionPageJsonLd}
 >
-  <div class="crumb">
+  <div class="crumb-wide"><div class="crumb">
     <a href={newHomeUrl}>首頁</a><span>/</span>
     <a href={brandSectionHref(section)}>{section.label}</a><span>/</span>
     <span>{category.label}</span>
-  </div>
+  </div></div>
   <BrandThreeCol>
-    <div class="bs3-card">
-      <div class="ovl">Category · {category.slug}</div>
+    <div class="bs3-head">
       <h1 class="a-h2 srf">{category.label}</h1>
-      <div class="a-date" style="letter-spacing:.1em;margin-top:8px">共 {posts.length} 篇文章</div>
+      <div class="bs3-stats" style="margin-top:8px"><span><b>{posts.length}</b> 篇文章</span></div>
       <p class="a-ex" style="margin:12px 0 0">{visibleIntro}</p>
     </div>
     <BrandTabs section={section} categories={categories} activeSlug={category.slug} />
@@ -86,13 +85,15 @@ const breadcrumbJsonLdItems = [
       listGroups
         ? listGroups.map((group, groupIndex) => (
             <Fragment>
-              <h2 class="a-h3 srf" style="margin:8px 0 -8px">{group.heading}</h2>
-              {group.posts.map((post, index) => (
-                <BrandPostCard post={post} eager={groupIndex === 0 && index === 0} />
-              ))}
+              <div>
+                <h2 class="a-h3 srf bs3-group">{group.heading}</h2>
+                {group.posts.map((post, index) => (
+                  <BrandPostCard post={post} eager={groupIndex === 0 && index === 0} />
+                ))}
+              </div>
             </Fragment>
           ))
-        : posts.map((post, index) => <BrandPostCard post={post} eager={index === 0} />)
+        : <div>{posts.map((post, index) => <BrandPostCard post={post} eager={index === 0} />)}</div>
     }
     <Fragment slot="right">
       <BrandSideList title="最新文章" posts={latestPosts} />

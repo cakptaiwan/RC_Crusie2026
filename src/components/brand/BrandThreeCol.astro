@@ -16,9 +16,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--card-gap-m);
-    max-width: 90rem;
-    margin: 0 auto;
-    padding: 26px 24px 64px;
+    padding: 24px var(--page-x) 48px;
     box-sizing: border-box;
     color: #0B2A4A;
     position: relative;
@@ -46,8 +44,7 @@
     .bs3 {
       grid-template-columns: 240px minmax(0, 1fr) 280px;
       grid-template-areas: 'left main right';
-      gap: 40px;
-      padding: 26px 56px 96px;
+      gap: 48px;
       align-items: start;
     }
     .bs3-main { grid-area: main; }
@@ -65,6 +62,31 @@
     .bs3-card {
       padding: var(--card-pad-d);
     }
+  }
+  /* 頁首：標題、簡介、統計直接放在頁面上，不加外框 */
+  .bs3-head {
+    padding-bottom: 8px;
+  }
+  .bs3-stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #51677C;
+    font-variant-numeric: tabular-nums;
+  }
+  .bs3-stats b {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0B2A4A;
+  }
+  .bs3-group {
+    margin: 24px 0 16px;
+    font-size: 22px;
+  }
+  .bs3-rows > .bpc:first-child {
+    border-top: 0;
+    padding-top: 8px;
   }
   .bs3-card-h {
     font-size: 17px;

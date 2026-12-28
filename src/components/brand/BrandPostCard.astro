@@ -1,5 +1,5 @@
 ---
-/** 分區文章卡：左圖右文（縮圖、新分類、標題、日期、摘要），整張卡連到 /post/<id>/ */
+/** 分區文章列：左圖右文（縮圖、新分類、標題、日期、摘要），整列連到 /post/<id>/。lead＝主打（大圖卡），其餘以分隔線排列、不加外框 */
 import { postImage } from '../../lib/cloudinary-image';
 import { newArticleUrl } from '../../lib/new-article-url';
 import type { Post } from '../../lib/notion';
@@ -8,19 +8,21 @@ interface Props {
   post: Pick<Post, 'id' | 'title' | 'date' | 'image' | 'excerpt' | 'newCategory'>;
   /** 第一張卡為首屏圖，不延遲載入 */
   eager?: boolean;
+  /** 主打：大圖在左的方框卡，一頁最多一張 */
+  lead?: boolean;
 }
 
-const { post, eager = false } = Astro.props;
+const { post, eager = false, lead = false } = Astro.props;
 const formatDate = (date: string) => (date ? date.slice(0, 10) : '');
 ---
 
-<a class="bpc" href={newArticleUrl(post.id)}>
-  <span class="a-thumb zi bpc-img">
+<a class:list={['bpc', lead && 'bpc-lead']} href={newArticleUrl(post.id)}>
+  <span class:list={['zi bpc-img', !lead && 'a-thumb']}>
     {
       eager ? (
-        <img class="ph" src={postImage(post.image, 'thumb')} alt={post.title} fetchpriority="high" />
+        <img class="ph" src={postImage(post.image, lead ? 'lead' : 'thumb')} alt={post.title} fetchpriority="high" />
       ) : (
-        <img class="ph" src={postImage(post.image, 'thumb')} alt={post.title} loading="lazy" />
+        <img class="ph" src={postImage(post.image, lead ? 'lead' : 'thumb')} alt={post.title} loading="lazy" />
       )
     }
   </span>
@@ -38,18 +40,14 @@ const formatDate = (date: string) => (date ? date.slice(0, 10) : '');
   .bpc {
     display: grid;
     grid-template-columns: 132px minmax(0, 1fr);
-    gap: 20px;
+    gap: 24px;
     align-items: start;
-    padding: 20px;
-    background: #fff;
-    border: 1px solid rgba(11, 42, 74, .16);
-    border-radius: 16px;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
     text-decoration: none;
     color: inherit;
-    transition: background .3s;
   }
   .bpc:hover {
-    background: rgba(11, 42, 74, .04);
     opacity: 1;
   }
   .bpc-img {
@@ -62,28 +60,76 @@ const formatDate = (date: string) => (date ? date.slice(0, 10) : '');
   }
   .bpc-t {
     display: block;
-    margin: 6px 0;
+    margin: 4px 0 8px;
+    font-size: 18px;
   }
   .bpc-ex {
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    font-size: 14px;
-    line-height: 1.8;
+    font-size: 15px;
+    line-height: 1.7;
     color: #51677C;
+  }
+  /* 主打卡：圖片貼齊卡片左、上、下緣，圓角由卡片裁切 */
+  .bpc-lead {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0;
+    align-items: stretch;
+    padding: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
+  }
+  .bpc-lead:hover {
+    border-color: #3E6C97;
+  }
+  .bpc-lead .bpc-img {
+    aspect-ratio: 3 / 2;
+    height: 100%;
+    width: 100%;
+  }
+  .bpc-lead .bpc-body {
+    justify-content: center;
+    padding: 24px;
+  }
+  .bpc-lead .bpc-t {
+    margin: 8px 0 12px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .bpc-lead .bpc-ex {
+    -webkit-line-clamp: 3;
   }
   @media (max-width: 600px) {
     .bpc {
-      grid-template-columns: 104px minmax(0, 1fr);
-      gap: 14px;
-      padding: 14px;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 0;
     }
-    .bpc .a-thumb {
-      width: 104px;
+    .bpc .bpc-t {
+      font-size: 16px;
+      margin-bottom: 0;
     }
-    .bpc-ex {
+    .bpc .bpc-ex {
       display: none;
+    }
+    .bpc-lead {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      padding: 0;
+    }
+    .bpc-lead .bpc-img {
+      height: auto;
+    }
+    .bpc-lead .bpc-body {
+      padding: 16px;
+    }
+    .bpc-lead .bpc-t {
+      font-size: 20px;
     }
   }
 </style>

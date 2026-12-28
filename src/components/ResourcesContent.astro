@@ -1,11 +1,8 @@
 ---
 import { resourceSections } from '../data/resources';
-
-const sqMarker =
-  'display:inline-block;width:7px;height:7px;background:#3E6C97;margin-right:8px;vertical-align:0.12em';
 ---
 
-<div class="abody" style="padding:0;margin-top:28px">
+<div class="abody" style="padding:0;margin-top:24px">
   <p class="rev">
     規劃皇家加勒比郵輪行程時，除了本站文章，以下是我長期追蹤、實際用過的<strong>官方入口、論壇社群、比價工具與甲板規劃資源</strong>。依用途分類整理，方便行前查詢與比價；所有外部連結皆開新分頁，不影響你留在郵輪旅人繼續閱讀。
   </p>
@@ -17,8 +14,8 @@ const sqMarker =
           {section.title}
         </h2>
         {section.items.map((item) => (
-          <article class="kbox" style="margin-top:0;margin-bottom:14px">
-            <h3 class="bh3 srf" style="margin-top:0;margin-bottom:10px">
+          <article class="res-item">
+            <h3 class="bh3 srf" style="margin:0 0 8px">
               <a
                 href={item.url}
                 target="_blank"
@@ -29,12 +26,10 @@ const sqMarker =
               </a>
             </h3>
             <p style="margin:0 0 8px;line-height:1.75">
-              <span style={sqMarker} aria-hidden="true"></span>
               <span style="font-weight:700">亮點導讀：</span>
               {item.highlight}
             </p>
-            <p style="margin:0 0 10px;line-height:1.75">
-              <span style={sqMarker} aria-hidden="true"></span>
+            <p style="margin:0 0 12px;line-height:1.75">
               <span style="font-weight:700">使用時機：</span>
               {item.whenToUse}
             </p>
@@ -55,3 +50,11 @@ const sqMarker =
     ))
   }
 </div>
+
+<style>
+  /* 資源清單：以分隔線排列，不用一格一格的底色卡 */
+  .res-item {
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+  }
+</style>

@@ -14,21 +14,21 @@ const breadcrumb = [
 ---
 
 <NewLayout title={pageTitle} description={description} jsonLd={buildAboutPageJsonLd(pageTitle, description)} breadcrumb={breadcrumb}>
-  <div class="crumb">
+  <div class="crumb-wide"><div class="crumb">
     <a href={newHomeUrl}>首頁</a><span>/</span><span>{pageTitle}</span>
-  </div>
-  <div class="main2" style="padding-top:26px">
+  </div></div>
+  <div class="main2 main2-page">
     <div>
     <article class="abody rev" style="padding:0">
-      <h1 class="text-3xl font-semibold text-blue-brand mb-8">關於郵輪旅人</h1>
+      <h1 class="a-h2 srf" style="margin-bottom:24px">關於郵輪旅人</h1>
 
-      <p class="text-ink-soft mb-6">郵輪旅人（Cruise Traveler）是一個繁體中文郵輪資訊情報站，內容以皇家加勒比與公主郵輪為主，主要讀者是台灣、香港、新加坡、馬來西亞與中國的華文旅客。</p>
+      <p>郵輪旅人（Cruise Traveler）是一個繁體中文郵輪資訊情報站，內容以皇家加勒比與公主郵輪為主，主要讀者是台灣、香港、新加坡、馬來西亞與中國的華文旅客。</p>
 
-      <h2 class="text-xl font-semibold text-ink mt-8 mb-4">為什麼做這個網站</h2>
-      <p class="text-ink-soft mb-6">目前華文圈能查到的國際郵輪資訊，多半來自旅行社或旅遊從業人員，推薦時難免帶有立場。郵輪旅人想補上這段資訊空隙：用旅客的角度，整理第一次訂票、第一次上船會遇到的問題。</p>
+      <h2 class="bh2 srf">為什麼做這個網站</h2>
+      <p>目前華文圈能查到的國際郵輪資訊，多半來自旅行社或旅遊從業人員，推薦時難免帶有立場。郵輪旅人想補上這段資訊空隙：用旅客的角度，整理第一次訂票、第一次上船會遇到的問題。</p>
 
-      <h2 class="text-xl font-semibold text-ink mt-8 mb-4">內容怎麼來</h2>
-      <ul class="list-disc pl-5 text-ink-soft space-y-2 mb-6">
+      <h2 class="bh2 srf">內容怎麼來</h2>
+      <ul class="kul">
         <li><strong>素材來源：</strong>彙整 Reddit、Facebook 相關社團的旅客分享，以及公開的郵輪新聞與官方資訊。</li>
         <li><strong>製作方式：</strong>題材由編輯室人工挑選；素材彙整後，由 AI 輔助翻譯與撰寫，再經人工審稿才發布。</li>
         <li><strong>圖片與影片來源：</strong>本站圖片及影片素材，除另有標示外，來自皇家加勒比郵輪（Royal Caribbean）、公主郵輪（Princess Cruises）等郵輪公司官方媒體資源，並依各公司授權範圍使用，僅供編輯報道用途。</li>
@@ -36,16 +36,16 @@ const breadcrumb = [
         <li><strong>時效提醒：</strong>簽證、票價、船上規定會變動，文章僅供參考，出發前請務必以官方網站公告為準。</li>
       </ul>
 
-      <h2 class="text-xl font-semibold text-ink mt-8 mb-4">我們的立場</h2>
-      <ul class="list-disc pl-5 text-ink-soft space-y-2 mb-6">
+      <h2 class="bh2 srf">我們的立場</h2>
+      <ul class="kul">
         <li>目前沒有業配，也沒有推薦碼或聯盟連結。</li>
         <li>本站為獨立資訊站，與皇家加勒比集團無隸屬關係。</li>
       </ul>
 
-      <h2 class="text-xl font-semibold text-ink mt-8 mb-4">更正與聯絡</h2>
-      <p class="text-ink-soft mb-6">發現內容有誤或資訊過時，歡迎來信 <a href="mailto:service@royal-cruiser.com" class="underline">service@royal-cruiser.com</a>，查證後會修正。</p>
+      <h2 class="bh2 srf">更正與聯絡</h2>
+      <p>發現內容有誤或資訊過時，歡迎來信 <a href="mailto:service@royal-cruiser.com">service@royal-cruiser.com</a>，查證後會修正。</p>
 
-      <p class="text-ink-soft mt-10 text-right">郵輪旅人編輯室</p>
+      <p style="text-align:right">郵輪旅人編輯室</p>
     </article>
     </div>
     <CategoryPageSidebar />

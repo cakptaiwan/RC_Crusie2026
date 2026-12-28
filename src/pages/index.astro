@@ -2,8 +2,7 @@
 import NewLayout from '../layouts/NewLayout.astro';
 import HomePageSidebar from '../components/HomePageSidebar.astro';
 import HomeHero from '../components/HomeHero.astro';
-import { getCategoryHrefBySubPage } from '../data/new-layout-nav';
-import { getBrandSection, getPostBrandCategory } from '../data/brand-nav';
+import { brandCategoryHref, getBrandSection, getPostBrandCategory, getVisibleCategories } from '../data/brand-nav';
 import { newArticleUrl } from '../lib/new-article-url';
 import { postImage } from '../lib/cloudinary-image';
 import { getAllPosts } from '../lib/notion';
@@ -13,7 +12,7 @@ const allPosts = await getAllPosts();
 
 /**
  * F 序列：已發布且勾 Featured 的文章，依 Date 新到舊（getAllPosts 已由 Notion 依 Date 降冪排序）。
- * 精選與熱門共用這一份；不足時有幾篇顯示幾篇，不補位。
+ * 精選與更多推薦共用這一份；不足時有幾篇顯示幾篇，不補位。
  */
 const featuredSeq: Post[] = allPosts.filter((p) => p.featured);
 
@@ -21,7 +20,7 @@ const featuredSeq: Post[] = allPosts.filter((p) => p.featured);
 const featuredLead: Post | undefined = featuredSeq[0];
 const featuredRows: Post[] = featuredSeq.slice(2, 6);
 
-/** 熱門：大圖 F2、小卡 F7–F10 */
+/** 更多推薦（同樣取自 Featured，不是流量排行，所以不叫「熱門」）：大圖 F2、小卡 F7–F10 */
 const trendingLead: Post | undefined = featuredSeq[1];
 const trendingCells: Post[] = featuredSeq.slice(6, 10);
 
@@ -36,11 +35,16 @@ const communityBrand = getBrandSection('community').brand;
 const cardLabel = (post: Post) =>
   post.brand === communityBrand && post.newCategory ? post.newCategory : post.subPage || post.category;
 
-/** 「查看全部」優先指向新分類頁；文章沒有 Brand／新分類（或分類未達顯示門檻）時退回舊 /category/ */
-const featuredViewAll = featuredLead
-  ? getPostBrandCategory(featuredLead, allPosts)?.categoryHref ??
-    getCategoryHrefBySubPage(featuredLead.subPage, 'onboard-activities')
-  : '/category/onboard-activities/';
+/** 精選區右上連結：主打文章所屬分類。連結文字直接寫分類名，不寫「查看全部」（這頁不是全部文章） */
+const leadCategory = featuredLead ? getPostBrandCategory(featuredLead, allPosts) : null;
+
+/** 依準備階段找文章：郵輪學堂的可見分類與實際篇數 */
+const guideSection = getBrandSection('guide');
+const stages = getVisibleCategories(guideSection, allPosts).map((category) => ({
+  label: category.label,
+  count: category.count,
+  href: brandCategoryHref(guideSection, category),
+}));
 
 /** 與 HomeHero 的 <picture> webp <source> 的 srcset／sizes 一致，LCP 預載才會選到同一張圖 */
 const heroSrcset =
@@ -48,7 +52,6 @@ const heroSrcset =
 const heroSizes = '(min-width: 901px) min(54vw, 960px), 100vw';
 
 const formatDate = (date: string) => (date ? date.slice(0, 10) : '');
-const padNum = (n: number) => String(n).padStart(2, '0');
 ---
 
 <NewLayout
@@ -62,23 +65,40 @@ const padNum = (n: number) => String(n).padStart(2, '0');
 >
   <HomeHero />
 
-  <!-- 精選郵輪活動 -->
-  <div class="a-sec">
+  {
+    stages.length > 0 && (
+      <nav class="stage" aria-labelledby="stage-h">
+        <h2 class="stage-h" id="stage-h">你準備到哪一步了？</h2>
+        <ul class="stage-l">
+          {stages.map((stage) => (
+            <li>
+              <a href={stage.href}>
+                {stage.label}
+                <span class="stage-n">{stage.count} 篇</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+
+  <!-- 精選文章：唯一的主打卡＋右側清單 -->
+  <section class="a-sec">
     <div class="a-head rev">
-      <div>
-        <div class="ovl">Featured Cruises · 第一手航線情報</div>
-        <h2 class="a-h2 srf">精選郵輪活動</h2>
-      </div>
-      <a class="alink" href={featuredViewAll}>查看全部 →</a>
+      <h2 class="a-h2 srf">精選文章</h2>
+      {leadCategory && (
+        <a class="alink" href={leadCategory.categoryHref}>更多{leadCategory.category.label}文章 →</a>
+      )}
     </div>
     {
       featuredLead ? (
         <div class="a-grid">
-          <a class="a-lead pcard" href={newArticleUrl(featuredLead.id)} style="text-decoration:none;color:inherit">
-            <div class="a-leadimg zi rev rev-l">
+          <a class="a-lead pcard rev" href={newArticleUrl(featuredLead.id)}>
+            <div class="a-leadimg zi">
               <img class="ph" src={postImage(featuredLead.image, 'lead')} alt={featuredLead.title} loading="lazy" decoding="async" />
             </div>
-            <div class="lead-body rev">
+            <div class="lead-body">
               <div class="fx ac gap12">
                 <span class="a-cat">{cardLabel(featuredLead)}</span>
                 <span class="a-date">{formatDate(featuredLead.date)}</span>
@@ -88,11 +108,10 @@ const padNum = (n: number) => String(n).padStart(2, '0');
               <span class="alink">閱讀全文 →</span>
             </div>
           </a>
-          <div class="rev rev-r">
+          <div class="a-list rev">
             {
-              featuredRows.map((post, index) => (
-                <a class="a-row pcard" href={newArticleUrl(post.id)}>
-                  <span class="a-num srf">{padNum(index + 1)}</span>
+              featuredRows.map((post) => (
+                <a class="a-row" href={newArticleUrl(post.id)}>
                   <span>
                     <span class="a-cat">{cardLabel(post)}</span>
                     <span class="a-rt srf" style="display:block">{post.title}</span>
@@ -107,43 +126,39 @@ const padNum = (n: number) => String(n).padStart(2, '0');
           </div>
         </div>
       ) : (
-        <p class="a-ex">尚無精選文章，敬請期待。</p>
+        <p class="a-ex">尚無精選文章。</p>
       )
     }
-  </div>
+  </section>
 
   <div class="main2">
     <div>
-      <!-- 熱門文章 -->
-      <div class="sec-head rev" style="margin-top:0">
-        <div>
-          <div class="ovl">Trending Now · 旅人們最近熱讀</div>
-          <h2 class="a-h2 srf">熱門文章</h2>
-        </div>
-      </div>
       {
-        trendingLead ? (
-          <>
-            <a class="t-lead pcard" href={newArticleUrl(trendingLead.id)}>
-              <span class="t-leadimg zi rev rev-l" style="display:block">
+        trendingLead && (
+          <section>
+            <div class="sec-head rev" style="margin-top:0">
+              <h2 class="a-h2 srf">更多推薦</h2>
+            </div>
+            <a class="t-lead rev" href={newArticleUrl(trendingLead.id)}>
+              <span class="t-leadimg zi" style="display:block">
                 <img class="ph" src={postImage(trendingLead.image, 'lead')} alt={trendingLead.title} loading="lazy" />
               </span>
-              <span class="lead-body rev">
+              <span class="lead-body">
                 <span class="fx ac gap12">
-                  <span class="a-cat">Trending · {cardLabel(trendingLead)}</span>
+                  <span class="a-cat">{cardLabel(trendingLead)}</span>
                   <span class="a-date">{formatDate(trendingLead.date)}</span>
                 </span>
-                <span class="a-h3 srf" style="display:block;font-size:25px">{trendingLead.title}</span>
+                <span class="a-h3 srf" style="display:block">{trendingLead.title}</span>
                 {trendingLead.excerpt && <span class="a-ex" style="display:block">{trendingLead.excerpt}</span>}
                 <span class="alink">閱讀全文 →</span>
               </span>
             </a>
             {
               trendingCells.length > 0 && (
-                <div class="t-grid pcard-grid rev rev-r" style="margin-top:36px">
+                <div class="t-grid rev">
                   {
                     trendingCells.map((post) => (
-                      <a class="t-cell pcard" href={newArticleUrl(post.id)}>
+                      <a class="t-cell" href={newArticleUrl(post.id)}>
                         <span>
                           <span class="a-cat">{cardLabel(post)}</span>
                           <span class="l-t">{post.title}</span>
@@ -158,41 +173,35 @@ const padNum = (n: number) => String(n).padStart(2, '0');
                 </div>
               )
             }
-          </>
-        ) : (
-          <p class="a-ex">尚無熱門文章，敬請期待。</p>
+          </section>
         )
       }
 
-      <!-- 最新文章 -->
-      <div class="sec-head rev">
-        <div>
-          <div class="ovl">Latest Stories · 最新的旅遊筆記</div>
+      <!-- 最新文章：日期清單，不放縮圖 -->
+      <section>
+        <div class="sec-head rev" style={trendingLead ? undefined : 'margin-top:0'}>
           <h2 class="a-h2 srf">最新文章</h2>
         </div>
-      </div>
-      {
-        latestPosts.length > 0 ? (
-          <div class="l-grid pcard-grid rev">
-            {
-              latestPosts.map((post) => (
-                <a class="l-row pcard" href={newArticleUrl(post.id)}>
-                  <span class="l-thumb zi">
-                    <img class="ph" src={postImage(post.image, 'thumb')} alt={post.title} loading="lazy" />
-                  </span>
-                  <span>
-                    <span class="a-cat">{cardLabel(post)}</span>
-                    <span class="l-t">{post.title}</span>
-                    <span class="a-date">{formatDate(post.date)}</span>
-                  </span>
-                </a>
-              ))
-            }
-          </div>
-        ) : (
-          <p class="a-ex">尚無最新文章，敬請期待。</p>
-        )
-      }
+        {
+          latestPosts.length > 0 ? (
+            <ul class="log rev">
+              {
+                latestPosts.map((post) => (
+                  <li>
+                    <a class="log-row" href={newArticleUrl(post.id)}>
+                      <span class="a-date">{formatDate(post.date)}</span>
+                      <span class="log-t">{post.title}</span>
+                      <span class="a-cat">{cardLabel(post)}</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          ) : (
+            <p class="a-ex">尚無最新文章。</p>
+          )
+        }
+      </section>
     </div>
 
     <HomePageSidebar />

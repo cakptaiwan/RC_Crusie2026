@@ -80,14 +80,10 @@ const legalLinks = [
   .sf {
     background: #0B2A4A;
     color: #fff;
-    padding: 64px 56px 0;
+    padding: 48px max(48px, calc((100% - 90rem) / 2 + 48px)) 0;
     text-align: center;
     font-family: 'Noto Sans TC', sans-serif;
     box-sizing: border-box;
-  }
-  .sf-in {
-    max-width: 90rem;
-    margin: 0 auto;
   }
   /* 641–1200px：品牌區在上、五組一列置中（左右區以 display:contents 讓四組直接排進 .sf-top） */
   .sf-top {
@@ -112,7 +108,7 @@ const legalLinks = [
     display: block;
   }
   .sf-name {
-    margin-top: 14px;
+    margin-top: 12px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -125,21 +121,21 @@ const legalLinks = [
     letter-spacing: .06em;
   }
   .sf-n2 {
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: .14em;
     opacity: .75;
   }
   .sf-ex {
     margin: 12px 0 0;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.7;
     color: rgba(255, 255, 255, .8);
   }
   .sf-soc {
     display: flex;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     margin-top: 16px;
   }
   .sf-grp {
@@ -148,8 +144,8 @@ const legalLinks = [
   .sf-h {
     font-size: 14px;
     font-weight: 700;
-    letter-spacing: .12em;
-    margin: 0 0 16px;
+    letter-spacing: .04em;
+    margin: 0 0 12px;
     color: #fff;
   }
   .sf-h a {
@@ -158,8 +154,8 @@ const legalLinks = [
   }
   .sf-l {
     display: block;
-    padding: 6px 0;
-    font-size: 13px;
+    padding: 8px 0;
+    font-size: 14px;
     color: rgba(255, 255, 255, .7);
     text-decoration: none;
     transition: color .25s;
@@ -173,11 +169,11 @@ const legalLinks = [
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    margin-top: 56px;
-    padding: 22px 0 28px;
+    margin-top: 48px;
+    padding: 24px 0;
     border-top: 1px solid rgba(255, 255, 255, .18);
-    font-size: 12px;
-    color: rgba(255, 255, 255, .6);
+    font-size: 13px;
+    color: rgba(255, 255, 255, .7);
   }
   .sf-legal {
     display: flex;
@@ -199,7 +195,7 @@ const legalLinks = [
     .sf-top {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
-      column-gap: clamp(48px, 5vw, 88px);
+      column-gap: 48px;
       align-items: start;
     }
     .sf-brand {
@@ -211,7 +207,7 @@ const legalLinks = [
     .sf-side {
       display: flex;
       grid-row: 1;
-      gap: 56px;
+      gap: 48px;
     }
     .sf-left {
       grid-column: 1;
@@ -253,10 +249,10 @@ const legalLinks = [
       margin-bottom: 8px;
     }
     .sf-l {
-      padding: 7px 8px;
+      padding: 8px;
     }
     .sf-bar {
-      margin-top: 36px;
+      margin-top: 32px;
     }
   }
   /* 極窄寬度改回單欄 */

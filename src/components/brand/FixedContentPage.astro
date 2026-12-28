@@ -9,15 +9,13 @@ import { BRAND_SECTIONS_INDEXABLE, journalSection } from '../../data/brand-nav';
 
 interface Props {
   title: string;
-  /** 英文小標，例：Traveler Stories */
-  ovl: string;
   intro: string;
   path: string;
   /** false：不顯示畫面上的導言段落；intro 仍用來產生 meta／og／twitter description（預設 true） */
   showIntro?: boolean;
 }
 
-const { title, ovl, intro, path, showIntro = true } = Astro.props;
+const { title, intro, path, showIntro = true } = Astro.props;
 const pageDescription = categoryMetaDescription(intro);
 /* 畫面麵包屑：首頁/旅人手記/標題；「旅人手記」沒有獨立網址，JSON-LD 不列 */
 const breadcrumbJsonLdItems = [
@@ -34,16 +32,13 @@ const hasContent = Astro.slots.has('default');
   noindex={!BRAND_SECTIONS_INDEXABLE}
   breadcrumb={breadcrumbJsonLdItems}
 >
-  <div class="crumb">
+  <div class="crumb-wide"><div class="crumb">
     <a href={newHomeUrl}>首頁</a><span>/</span><span>{journalSection.label}</span><span>/</span><span>{title}</span>
-  </div>
-  <div class="main2" style="padding-top:26px">
+  </div></div>
+  <div class="main2 main2-page">
     <div>
       <div class="sec-head rev" style="margin-top:0">
-        <div>
-          <div class="ovl">{ovl}</div>
-          <h1 class="a-h2 srf">{title}</h1>
-        </div>
+        <h1 class="a-h2 srf">{title}</h1>
       </div>
       {showIntro && <p class="a-ex rev" style="margin:0 0 32px">{intro}</p>}
       {hasContent ? <slot /> : <p class="a-ex" style="margin-top:24px">內容籌備中</p>}

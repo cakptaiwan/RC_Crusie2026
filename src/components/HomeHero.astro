@@ -210,12 +210,10 @@ const PAUSE_DURATION = 2000;
   .hh {
     background: #fff;
     color: #0B2A4A;
-    padding: 56px 56px 48px;
+    padding: 48px var(--page-x);
     box-sizing: border-box;
   }
   .hh-in {
-    max-width: 90rem;
-    margin: 0 auto;
     display: grid;
     grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
     gap: 48px;
@@ -229,7 +227,7 @@ const PAUSE_DURATION = 2000;
     line-height: 1.25;
     font-weight: 900;
     letter-spacing: .01em;
-    margin: 14px 0 0;
+    margin: 12px 0 0;
     color: #0B2A4A;
     overflow-wrap: anywhere;
   }
@@ -273,13 +271,13 @@ const PAUSE_DURATION = 2000;
     from { opacity: 1; }
     to { opacity: 0; }
   }
-  /* 副標題：打字效果見上方 .hh-type，h1 下 10px */
+  /* 副標題：打字效果見上方 .hh-type，h1 下 12px */
   .hh-sub {
     font-size: 22px;
     line-height: 1.4;
     font-weight: 600;
     color: var(--text-muted, #566E82);
-    margin: 10px 0 0;
+    margin: 12px 0 0;
   }
   /* ── 白底版：圖片靠右滿版、底緣貼齊 Hero 底部；3:2（原圖比例，不裁切）；無圓角、無陰影 ── */
   .hh {
@@ -298,7 +296,7 @@ const PAUSE_DURATION = 2000;
   .hh-txt {
     position: relative;
     z-index: 2;
-    max-width: calc(100vw - var(--imgw) - 40px - max(56px, (100vw - 90rem) / 2 + 56px));
+    max-width: calc(100vw - var(--imgw) - 40px - max(48px, (100vw - 90rem) / 2 + 48px));
   }
   .hh-img {
     position: absolute;

@@ -27,7 +27,7 @@ Cloudinary。建置時由 `src/lib/cloudinary-image.ts` 補上 `f_auto,q_auto` �
 - `postImage(image, size)`：文章圖片網址，`lead` 800、`thumb` 200、`hero` 1200，無圖時退回 `/assets/ships.png`。
 - `optimizeCloudinaryInHtml(html, width = 800)`：內文 HTML 裡的 Cloudinary `<img>`（由 `src/lib/map-article-body.ts` 呼叫）。
 
-`BaseLayout.astro` 內另有前端腳本，只補 `f_auto,q_auto`（不加寬度），而目前只有 `src/pages/search.astro` 使用 `BaseLayout.astro`，所以只在搜尋頁生效。
+`BaseLayout.astro` 內另有前端腳本，只補 `f_auto,q_auto`（不加寬度），而 `src/pages/search.astro` 已改用 `NewLayout.astro`，`BaseLayout.astro` 目前沒有頁面使用。
 **貼原始 URL 即可，不要手動加參數。**
 
 ## 部署
@@ -55,7 +55,7 @@ Cloudinary。建置時由 `src/lib/cloudinary-image.ts` 補上 `f_auto,q_auto` �
 - `src/data/image-sizes.json` 是建置產生的變動，不進功能 commit。
 - `public/fonts` 是符號連結，指向 `../../RC_Crusie2026/public/fonts`（正式站資料夾），不要動。
 - build：`npm run build` 會先跑 `prebuild`（`node scripts/asset-audit.mjs`），再跑 `astro build && npx pagefind --site dist`。
-- 搜尋：Pagefind UI 於第一次互動搜尋框或頁面閒置時才載入（`HomePageSidebar.astro`、`SidebarSearch.astro`）。所有頁面 `<html lang>` 必須一致（目前 `NewLayout.astro` 與 `BaseLayout.astro` 都是 `zh-Hant`），否則 Pagefind 會分成多個語言索引，`/search` 只搜到少數頁。
+- 搜尋：Pagefind UI 於第一次互動搜尋框或頁面閒置時才載入（`HomePageSidebar.astro`、`SearchMain.astro`）。所有頁面 `<html lang>` 必須一致（目前 `NewLayout.astro` 與 `BaseLayout.astro` 都是 `zh-Hant`），否則 Pagefind 會分成多個語言索引，`/search` 只搜到少數頁。
 - Speculation Rules 在 `NewLayout.astro` 與 `BaseLayout.astro` 的 `<head>`（兩處內容相同）。排除的路徑：`/search/*`、`/pagefind/*`、`/*.pdf`、`/api/*`、`/fb`、`/fb/`、`/ig`、`/ig/`、`/th`、`/th/`；另排除 `[rel~=nofollow]`、`[target=_blank]`、`[download]` 的連結。新增有副作用的 GET 路由時，要同步加入排除清單。
 - `public/_headers` 的快取設定：`/*` 加 `X-Frame-Options: SAMEORIGIN`；`/_astro/*` 為 `public, max-age=31536000, immutable`；`/assets/*` 為 `public, max-age=604800`（7 天）；`/reveal/*` 為 `public, max-age=86400`。`/assets` 檔名不帶雜湊，改圖要改檔名才會立即生效。
 - `.astro` 內的內嵌腳本，`is:inline` 要放在屬性最前面（現行寫法：`<script is:inline type="…">`，`NewLayout.astro` 與 `BaseLayout.astro` 都是如此）。把 `is:inline` 放在最後、緊貼 `>{` 內容時，Tailwind 會把它誤讀成 class，讓 CSS 多出 `.inline` 規則並改變 CSS 雜湊；新增或修改內嵌腳本後，build 前後要比對 CSS 檔名雜湊有沒有變。

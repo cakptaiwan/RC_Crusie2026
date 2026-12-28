@@ -1,7 +1,7 @@
 ---
 /**
  * 社群連結（圓角方框 40×40 可點區＋線條圖示＋hover 效果）。全站頁首、頁尾、舊版導覽列共用，樣式只在這裡。
- * variant：light＝淺色底頁首（深藍底 #0B2A4A 白線條，hover 變 #2A628F）；dark＝深色底（頁尾、舊版導覽列，透明底白線條，hover 白字淡白底）。
+ * variant：light＝淺色底頁首（無底色、深藍線條，hover 出現細框）；dark＝深色底（頁尾、舊版導覽列，無底色、白線條，hover 出現細框）。
  * href／target／rel／aria-label 與原連結相同。
  */
 import SocialIcon from './SocialIcon.astro';
@@ -40,10 +40,10 @@ const { platform, href, label, variant = 'light', class: className, size } = Ast
     height: 40px;
     min-width: 40px;
     min-height: 40px;
-    border: 1px solid #0B2A4A;
-    border-radius: 10px;
-    background: #0B2A4A;
-    color: #fff;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: #0B2A4A;
     text-decoration: none;
     transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease;
   }
@@ -52,21 +52,22 @@ const { platform, href, label, variant = 'light', class: className, size } = Ast
     transition: transform 200ms ease;
   }
   .soc-link--dark {
-    border-color: rgba(255, 255, 255, .28);
+    border-color: transparent;
     background: transparent;
     color: #fff;
   }
   .soc-link:hover,
   .soc-link:focus-visible {
-    color: #fff;
-    border-color: #2A628F;
-    background-color: #2A628F;
+    color: #2A628F;
+    border-color: rgba(11, 42, 74, .16);
+    background-color: transparent;
+    opacity: 1;
   }
   .soc-link--dark:hover,
   .soc-link--dark:focus-visible {
     color: #fff;
     border-color: rgba(255, 255, 255, .6);
-    background-color: rgba(255, 255, 255, .12);
+    background-color: transparent;
   }
   .soc-link:hover .soc-ico,
   .soc-link:focus-visible .soc-ico {
