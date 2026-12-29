@@ -102,12 +102,11 @@ const { section, intro, postCount, categories, activeSlug } = Astro.props;
     color: var(--text-muted);
     font-variant-numeric: tabular-nums;
   }
+  /* 目前分類：淡底加粗體，不只靠顏色區分；圓角列不加側邊粗線，會彎成月牙形 */
   .bsi-on {
     background: #EAF3FA;
     color: #0B2A4A;
     font-weight: 700;
-    /* 目前分類除了底色，左側另有標記線，不只靠顏色區分 */
-    box-shadow: inset 3px 0 0 #0B2A4A;
   }
   .bsi-on .bsi-n {
     color: #3E6C97;
