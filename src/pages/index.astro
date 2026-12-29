@@ -2,7 +2,7 @@
 import NewLayout from '../layouts/NewLayout.astro';
 import HomePageSidebar from '../components/HomePageSidebar.astro';
 import HomeHero from '../components/HomeHero.astro';
-import { brandCategoryHref, getBrandSection, getPostBrandCategory, getVisibleCategories } from '../data/brand-nav';
+import { brandCategoryHref, getBrandSection, getVisibleCategories } from '../data/brand-nav';
 import { newArticleUrl } from '../lib/new-article-url';
 import { postImage } from '../lib/cloudinary-image';
 import { getAllPosts } from '../lib/notion';
@@ -34,9 +34,6 @@ const latestPosts = allPosts.slice(0, 4);
 const communityBrand = getBrandSection('community').brand;
 const cardLabel = (post: Post) =>
   post.brand === communityBrand && post.newCategory ? post.newCategory : post.subPage || post.category;
-
-/** 精選區右上連結：主打文章所屬分類。連結文字直接寫分類名，不寫「查看全部」（這頁不是全部文章） */
-const leadCategory = featuredLead ? getPostBrandCategory(featuredLead, allPosts) : null;
 
 /** 依準備階段找文章：郵輪學堂的可見分類與實際篇數 */
 const guideSection = getBrandSection('guide');
@@ -87,9 +84,7 @@ const formatDate = (date: string) => (date ? date.slice(0, 10) : '');
   <section class="a-sec">
     <div class="a-head rev">
       <h2 class="a-h2 srf">精選文章</h2>
-      {leadCategory && (
-        <a class="alink" href={leadCategory.categoryHref}>更多{leadCategory.category.label}文章 →</a>
-      )}
+      <a class="alink" href="/posts/">看全部文章 →</a>
     </div>
     {
       featuredLead ? (
@@ -112,13 +107,13 @@ const formatDate = (date: string) => (date ? date.slice(0, 10) : '');
             {
               featuredRows.map((post) => (
                 <a class="a-row" href={newArticleUrl(post.id)}>
+                  <span class="a-thumb zi">
+                    <img class="ph" src={postImage(post.image, 'thumb')} alt={post.title} loading="lazy" />
+                  </span>
                   <span>
                     <span class="a-cat">{cardLabel(post)}</span>
                     <span class="a-rt srf" style="display:block">{post.title}</span>
                     <span class="a-date">{formatDate(post.date)}</span>
-                  </span>
-                  <span class="a-thumb zi">
-                    <img class="ph" src={postImage(post.image, 'thumb')} alt={post.title} loading="lazy" />
                   </span>
                 </a>
               ))
@@ -159,13 +154,13 @@ const formatDate = (date: string) => (date ? date.slice(0, 10) : '');
                   {
                     trendingCells.map((post) => (
                       <a class="t-cell" href={newArticleUrl(post.id)}>
+                        <span class="t-thumb zi">
+                          <img class="ph" src={postImage(post.image, 'thumb')} alt={post.title} loading="lazy" />
+                        </span>
                         <span>
                           <span class="a-cat">{cardLabel(post)}</span>
                           <span class="l-t">{post.title}</span>
                           <span class="a-date">{formatDate(post.date)}</span>
-                        </span>
-                        <span class="t-thumb zi">
-                          <img class="ph" src={postImage(post.image, 'thumb')} alt={post.title} loading="lazy" />
                         </span>
                       </a>
                     ))

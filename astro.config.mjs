@@ -48,10 +48,11 @@ export default defineConfig({
   },
   integrations: [
     tailwind({ applyBaseStyles: false }),
-    // 站內搜尋頁 noindex，不列入 sitemap
+    // 站內搜尋頁、全部文章頁 noindex，不列入 sitemap
     sitemap({
       filter: (page) =>
         page !== 'https://royal-cruiser.com/search/' &&
+        page !== 'https://royal-cruiser.com/posts/' &&
         (BRAND_SECTIONS_INDEXABLE || !BRAND_SECTION_PREFIXES.some((prefix) => page.startsWith(prefix))),
     }),
     sitemapLastmodPatchIntegration(),

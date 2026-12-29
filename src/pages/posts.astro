@@ -1,0 +1,24 @@
+---
+import NewLayout from '../layouts/NewLayout.astro';
+import CategoryPageSidebar from '../components/CategoryPageSidebar.astro';
+import BrandPostCard from '../components/brand/BrandPostCard.astro';
+import { newHomeUrl } from '../lib/new-article-url';
+import { getAllPosts } from '../lib/notion';
+
+/* 首頁「看全部文章」的目的地：全部已發布文章，依 Date 新到舊。純清單頁，noindex 且不進站內搜尋索引 */
+const posts = await getAllPosts();
+---
+
+<NewLayout title="全部文章" description="郵輪旅人全部文章，依日期由新到舊排列。" noindex pagefindIgnore>
+  <div class="crumb-wide"><div class="crumb">
+    <a href={newHomeUrl}>首頁</a><span>/</span><span>全部文章</span>
+  </div></div>
+  <div class="main2 main2-page">
+    <div>
+      <h1 class="a-h2 srf">全部文章</h1>
+      <p class="a-ex" style="margin:8px 0 24px">共 {posts.length} 篇，依日期由新到舊排列。</p>
+      {posts.map((post, index) => <BrandPostCard post={post} eager={index === 0} />)}
+    </div>
+    <CategoryPageSidebar />
+  </div>
+</NewLayout>
