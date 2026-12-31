@@ -35,6 +35,8 @@
 /category/resources/                             /resources/                              301
 /category/tipping                                /guide/smart-spending/                   301
 /category/tipping/                               /guide/smart-spending/                   301
+/category/route-news                             /news/                                   301
+/category/route-news/                            /news/                                   301
 
 # 舊短網址
 /what-is-cruise                                  /royal/fleet/                            301
@@ -79,6 +81,16 @@
 /latest-news/                                    /news/                                   301
 /about-rc                                        /stories/                                301
 /about-rc/                                       /stories/                                301
+/mediterranean                                   /royal/routes/                           301
+/mediterranean/                                  /royal/routes/                           301
+/routes                                          /royal/routes/                           301
+/routes/                                         /royal/routes/                           301
+/promotions                                      /royal/pricing/                          301
+/promotions/                                     /royal/pricing/                          301
+/discussion                                      /community/                              301
+/discussion/                                     /community/                              301
+/reader-submit                                   /stories/                                301
+/reader-submit/                                  /stories/                                301
 
 # 舊文章網址
 /post/38263d15-86cb-8118-8f91-fb362cbbf7fa       /post/3a663d15-86cb-810f-9046-d6a5c932724d/ 301
