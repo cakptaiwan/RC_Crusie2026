@@ -109,3 +109,12 @@
 /ig/ /?utm_source=instagram&utm_medium=social&utm_campaign=bio  302
 /th  /?utm_source=threads&utm_medium=social&utm_campaign=bio  302
 /th/ /?utm_source=threads&utm_medium=social&utm_campaign=bio  302
+
+# 文章社群後綴（302，帶 UTM 讓 GA 分來源；到站後 canonical 仍是 /post/<id>/，後綴網址不進 sitemap）
+# 動態規則（:id 佔位符）Cloudflare 上限 100 條
+/post/:id/fb   /post/:id/?utm_source=facebook&utm_medium=social&utm_campaign=post   302
+/post/:id/fb/  /post/:id/?utm_source=facebook&utm_medium=social&utm_campaign=post   302
+/post/:id/ig   /post/:id/?utm_source=instagram&utm_medium=social&utm_campaign=post  302
+/post/:id/ig/  /post/:id/?utm_source=instagram&utm_medium=social&utm_campaign=post  302
+/post/:id/th   /post/:id/?utm_source=threads&utm_medium=social&utm_campaign=post    302
+/post/:id/th/  /post/:id/?utm_source=threads&utm_medium=social&utm_campaign=post    302
