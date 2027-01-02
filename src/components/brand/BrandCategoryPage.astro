@@ -23,6 +23,7 @@ import { newHomeUrl } from '../../lib/new-article-url';
 import { absoluteSiteUrl } from '../../lib/seo/site-url';
 import { buildCollectionPageJsonLd } from '../../lib/seo/jsonld';
 import { categoryMetaDescription } from '../../data/category-intros';
+import { hubMetaDescriptions } from '../../data/hub-meta-descriptions';
 
 interface Props {
   section: BrandSection;
@@ -44,7 +45,7 @@ const intro = brandCategoryIntros[`${section.key}/${category.slug}`];
 if (!intro) {
   throw new Error(`brand-category-intros.ts 缺少分類導言：${section.key}/${category.slug}`);
 }
-const pageDescription = categoryMetaDescription(intro);
+const pageDescription = hubMetaDescriptions[brandCategoryHref(section, category)] ?? categoryMetaDescription(intro);
 /** 頁面可見導言：學堂分類用長導言，其餘沿用一句導言；meta 不受影響 */
 const visibleIntro = brandCategoryLongIntros[`${section.key}/${category.slug}`] ?? intro;
 /** 學堂分類的文章清單 H2 分組；null＝照舊只列卡片（皇家／公主分類頁） */
