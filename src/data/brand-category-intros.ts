@@ -2,6 +2,7 @@
  * 品牌分區與分類的導言（老大定稿文案，逐字使用，勿改寫）。
  * 同一段文字同時用在頁面頂端導言與 meta description／og:description；
  * 有長導言（brandCategoryLongIntros／brandSectionLongIntros）的頁面，頁面頂端改顯示長導言，meta 仍用這裡的一句。
+ * 例外：列在 hub-meta-descriptions.ts 的頁面，meta／og description 改用那裡的文字（作業單 07，補到 70–110 字）；頁面導言仍照本檔。
  * 分區首頁以分區 key 為鍵；分類以「分區 key/分類 slug」為鍵。
  */
 import { brandSections } from './brand-nav';

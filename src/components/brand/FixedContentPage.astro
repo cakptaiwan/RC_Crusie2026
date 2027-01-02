@@ -5,18 +5,19 @@ import CategoryPageSidebar from '../CategoryPageSidebar.astro';
 import { newHomeUrl } from '../../lib/new-article-url';
 import { absoluteSiteUrl } from '../../lib/seo/site-url';
 import { categoryMetaDescription } from '../../data/category-intros';
+import { hubMetaDescriptions } from '../../data/hub-meta-descriptions';
 import { BRAND_SECTIONS_INDEXABLE, journalSection } from '../../data/brand-nav';
 
 interface Props {
   title: string;
   intro: string;
   path: string;
-  /** false：不顯示畫面上的導言段落；intro 仍用來產生 meta／og／twitter description（預設 true） */
+  /** false：不顯示畫面上的導言段落；intro 仍用來產生 meta／og／twitter description（hub-meta-descriptions.ts 有列該路徑時以那裡為準；預設 true） */
   showIntro?: boolean;
 }
 
 const { title, intro, path, showIntro = true } = Astro.props;
-const pageDescription = categoryMetaDescription(intro);
+const pageDescription = hubMetaDescriptions[path] ?? categoryMetaDescription(intro);
 /* 畫面麵包屑：首頁/旅人手記/標題；「旅人手記」沒有獨立網址，JSON-LD 不列 */
 const breadcrumbJsonLdItems = [
   { name: '首頁', url: absoluteSiteUrl('/') },
